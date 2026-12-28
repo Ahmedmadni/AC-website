@@ -154,3 +154,10 @@ html {
 header.scrolled {
   box-shadow: 0 4px 20px rgba(15, 23, 42, .08);
 }
+
+/* Keep the navigation operable if a third-party stylesheet is unavailable. */
+#mobileMenu[hidden] { display: none !important; }
+#menuBtn { min-width: 44px; min-height: 44px; }
+@media (min-width: 1024px) {
+  #menuBtn, #mobileMenu { display: none; }
+}

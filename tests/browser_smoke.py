@@ -30,14 +30,16 @@ with sync_playwright() as playwright:
     menu, mobile = page.locator('#menuBtn'), page.locator('#mobileMenu')
     assert menu.get_attribute('aria-expanded') == 'false'
     assert 'hidden' in mobile.get_attribute('class').split()
+    assert not mobile.is_visible()
     menu.click()
     assert menu.get_attribute('aria-expanded') == 'true'
     assert 'hidden' not in mobile.get_attribute('class').split()
+    assert mobile.is_visible()
     mobile.locator('a[href="#services"]').click()
     assert menu.get_attribute('aria-expanded') == 'false'
     assert 'hidden' in mobile.get_attribute('class').split()
-    assert 'fa-bars' in menu.locator('i').get_attribute('class').split()
-    assert 'fa-xmark' not in menu.locator('i').get_attribute('class').split()
+    assert not mobile.is_visible()
+    assert menu.locator('span').inner_text() == '☰'
 
     questions = page.locator('.faq-question')
     assert questions.count() == 5

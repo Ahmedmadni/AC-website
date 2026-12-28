@@ -3,11 +3,10 @@ const menuBtn = document.getElementById('menuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
 
 function setMobileMenu(open) {
+  mobileMenu.hidden = !open;
   mobileMenu.classList.toggle('hidden', !open);
   menuBtn.setAttribute('aria-expanded', String(open));
-  const icon = menuBtn.querySelector('i');
-  icon.classList.toggle('fa-bars', !open);
-  icon.classList.toggle('fa-xmark', open);
+  menuBtn.querySelector('span').textContent = open ? '×' : '☰';
 }
 
 menuBtn.addEventListener('click', () => {

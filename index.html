@@ -117,7 +117,7 @@
       </a>
     </div>
 
-    <button id="menuBtn" class="lg:hidden text-2xl text-primary">
+    <button id="menuBtn" type="button" aria-label="القائمة" aria-controls="mobileMenu" aria-expanded="false" class="lg:hidden text-2xl text-primary">
       <i class="fa-solid fa-bars"></i>
     </button>
   </div>
@@ -404,39 +404,39 @@
 
     <div class="space-y-4" id="faqList">
       <div class="faq-item">
-        <button class="faq-question">
+        <button type="button" aria-expanded="false" aria-controls="faq-answer-1" class="faq-question">
           هل تقدمون خدمة الصيانة الطارئة خارج أوقات الدوام؟
           <i class="fa-solid fa-chevron-down transition"></i>
         </button>
-        <div class="faq-answer">نعم، فريقنا متاح يومياً من الساعة 8 صباحاً حتى 12 منتصف الليل لتغطية الحالات الطارئة في جميع أحياء الرياض.</div>
+        <div id="faq-answer-1" class="faq-answer">نعم، فريقنا متاح يومياً من الساعة 8 صباحاً حتى 12 منتصف الليل لتغطية الحالات الطارئة في جميع أحياء الرياض.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question">
+        <button type="button" aria-expanded="false" aria-controls="faq-answer-2" class="faq-question">
           كم يستغرق تركيب مكيف سبليت جديد؟
           <i class="fa-solid fa-chevron-down transition"></i>
         </button>
-        <div class="faq-answer">عادة يستغرق تركيب المكيف السبليت الواحد من ساعة إلى ساعتين حسب طبيعة الموقع ومسار التمديدات المطلوب.</div>
+        <div id="faq-answer-2" class="faq-answer">عادة يستغرق تركيب المكيف السبليت الواحد من ساعة إلى ساعتين حسب طبيعة الموقع ومسار التمديدات المطلوب.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question">
+        <button type="button" aria-expanded="false" aria-controls="faq-answer-3" class="faq-question">
           هل يوجد ضمان على خدمات الصيانة والتركيب؟
           <i class="fa-solid fa-chevron-down transition"></i>
         </button>
-        <div class="faq-answer">نعم، نقدم ضماناً على جودة التركيب وقطع الغيار المستخدمة، ونتابع مع العميل بعد تنفيذ الخدمة للتأكد من رضاه التام.</div>
+        <div id="faq-answer-3" class="faq-answer">نعم، نقدم ضماناً على جودة التركيب وقطع الغيار المستخدمة، ونتابع مع العميل بعد تنفيذ الخدمة للتأكد من رضاه التام.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question">
+        <button type="button" aria-expanded="false" aria-controls="faq-answer-4" class="faq-question">
           كم مرة يُنصح بتنظيف المكيف سنوياً؟
           <i class="fa-solid fa-chevron-down transition"></i>
         </button>
-        <div class="faq-answer">ننصح بتنظيف المكيف مرتين سنوياً على الأقل، وقبل بداية فصل الصيف مباشرة لضمان أعلى كفاءة تبريد وأقل استهلاك كهرباء.</div>
+        <div id="faq-answer-4" class="faq-answer">ننصح بتنظيف المكيف مرتين سنوياً على الأقل، وقبل بداية فصل الصيف مباشرة لضمان أعلى كفاءة تبريد وأقل استهلاك كهرباء.</div>
       </div>
       <div class="faq-item">
-        <button class="faq-question">
+        <button type="button" aria-expanded="false" aria-controls="faq-answer-5" class="faq-question">
           هل تغطون جميع أحياء مدينة الرياض؟
           <i class="fa-solid fa-chevron-down transition"></i>
         </button>
-        <div class="faq-answer">نعم، فريقنا يغطي جميع أحياء الرياض شمالاً وجنوباً وشرقاً وغرباً.</div>
+        <div id="faq-answer-5" class="faq-answer">نعم، فريقنا يغطي جميع أحياء الرياض شمالاً وجنوباً وشرقاً وغرباً.</div>
       </div>
     </div>
   </div>
@@ -450,7 +450,7 @@
     <div class="text-white">
       <span class="text-accent font-bold">تواصل معنا</span>
       <h2 class="text-3xl lg:text-4xl font-black mt-2 mb-6">اطلب خدمتك الآن</h2>
-      <p class="text-white/80 mb-8">املأ النموذج وسنقوم بالتواصل معك فوراً، أو تواصل معنا مباشرة عبر الاتصال أو واتساب.</p>
+      <p class="text-white/80 mb-8">املأ النموذج لفتح مسودة طلب في واتساب، أو تواصل معنا مباشرة عبر الاتصال أو واتساب.</p>
 
       <div class="space-y-4">
         <a href="tel:0560409811" class="flex items-center gap-4 bg-white/10 hover:bg-white/20 transition rounded-xl px-5 py-4">
@@ -486,15 +486,15 @@
 
     <form id="contactForm" class="bg-white rounded-3xl p-8 shadow-2xl space-y-4">
       <div>
-        <label class="block font-bold mb-1.5">الاسم</label>
-        <input type="text" id="name" required class="form-input" placeholder="اكتب اسمك">
+        <label for="name" class="block font-bold mb-1.5">الاسم</label>
+        <input type="text" id="name" autocomplete="name" required class="form-input" placeholder="اكتب اسمك">
       </div>
       <div>
-        <label class="block font-bold mb-1.5">رقم الجوال</label>
-        <input type="tel" id="phone" required class="form-input" placeholder="05xxxxxxxx">
+        <label for="phone" class="block font-bold mb-1.5">رقم الجوال</label>
+        <input type="tel" id="phone" autocomplete="tel" required class="form-input" placeholder="05xxxxxxxx">
       </div>
       <div>
-        <label class="block font-bold mb-1.5">نوع الخدمة</label>
+        <label for="service" class="block font-bold mb-1.5">نوع الخدمة</label>
         <select id="service" class="form-input">
           <option>بيع مكيف جديد</option>
           <option>تركيب مكيف</option>
@@ -506,13 +506,13 @@
         </select>
       </div>
       <div>
-        <label class="block font-bold mb-1.5">تفاصيل الطلب</label>
+        <label for="message" class="block font-bold mb-1.5">تفاصيل الطلب</label>
         <textarea id="message" rows="3" class="form-input" placeholder="اكتب تفاصيل طلبك (الحي، نوع المكيف، المشكلة...)"></textarea>
       </div>
       <button type="submit" class="w-full flex items-center justify-center gap-2 bg-accent hover:bg-amber-500 text-white font-bold py-3.5 rounded-xl text-lg transition">
         <i class="fa-brands fa-whatsapp text-xl"></i> إرسال الطلب عبر واتساب
       </button>
-      <p class="text-xs text-slate-400 text-center">سيتم إرسال بياناتك مباشرة عبر واتساب إلى فريق خدمة العملاء</p>
+      <p class="text-xs text-slate-400 text-center">سيفتح واتساب مع مسودة طلبك؛ راجع الرسالة واضغط إرسال في واتساب لإتمام الطلب.</p>
     </form>
   </div>
 </section>

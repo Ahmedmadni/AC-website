@@ -2,15 +2,20 @@
 const menuBtn = document.getElementById('menuBtn');
 const mobileMenu = document.getElementById('mobileMenu');
 
-menuBtn.addEventListener('click', () => {
-  mobileMenu.classList.toggle('hidden');
+function setMobileMenu(open) {
+  mobileMenu.classList.toggle('hidden', !open);
+  menuBtn.setAttribute('aria-expanded', String(open));
   const icon = menuBtn.querySelector('i');
-  icon.classList.toggle('fa-bars');
-  icon.classList.toggle('fa-xmark');
+  icon.classList.toggle('fa-bars', !open);
+  icon.classList.toggle('fa-xmark', open);
+}
+
+menuBtn.addEventListener('click', () => {
+  setMobileMenu(mobileMenu.classList.contains('hidden'));
 });
 
 document.querySelectorAll('#mobileMenu a').forEach(link => {
-  link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+  link.addEventListener('click', () => setMobileMenu(false));
 });
 
 // Sticky header shadow on scroll
@@ -24,8 +29,14 @@ document.querySelectorAll('.faq-question').forEach(btn => {
   btn.addEventListener('click', () => {
     const item = btn.closest('.faq-item');
     const wasOpen = item.classList.contains('open');
-    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-    if (!wasOpen) item.classList.add('open');
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('open');
+      i.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+    });
+    if (!wasOpen) {
+      item.classList.add('open');
+      btn.setAttribute('aria-expanded', 'true');
+    }
   });
 });
 
@@ -47,13 +58,15 @@ contactForm.addEventListener('submit', (e) => {
     return;
   }
 
-  const text =
-    `طلب خدمة جديد من موقع فريق تكييف الرياض%0A` +
-    `الاسم: ${name}%0A` +
-    `الجوال: ${phone}%0A` +
-    `الخدمة المطلوبة: ${service}%0A` +
-    `التفاصيل: ${message || 'لا يوجد'}`;
+  const text = [
+    'طلب خدمة جديد من موقع فريق تكييف الرياض',
+    `الاسم: ${name}`,
+    `الجوال: ${phone}`,
+    `الخدمة المطلوبة: ${service}`,
+    `التفاصيل: ${message || 'لا يوجد'}`,
+  ].join('\n');
 
-  window.open(`https://wa.me/966560409811?text=${text}`, '_blank');
-  contactForm.reset();
+  // Encode the entire message, not only the line breaks. A same-tab handoff
+  // avoids popup blocking, and avoids deliberately clearing the form before the handoff.
+  window.location.assign(`https://wa.me/966560409811?text=${encodeURIComponent(text)}`);
 });
